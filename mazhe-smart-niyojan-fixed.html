@@ -1,0 +1,2957 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#1a5f2a">
+    <meta name="description" content="माझे स्मार्ट नियोजन - शेती, मायक्रोग्रीन्स, कार्यालय, क्वांटम आणि AI सायबरसिक्युरिटी नियोजन">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>माझे स्मार्ट नियोजन</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5f2a;
+            --primary-dark: #0d3d18;
+            --primary-light: #2d8a45;
+            --primary-gradient: linear-gradient(135deg, #1a5f2a 0%, #2d8a45 100%);
+            --accent: #f59e0b;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --success: #16a34a;
+            --bg: #f0f4f0;
+            --bg-card: #ffffff;
+            --text: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e2e8f0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.10);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --nav-height: 68px;
+            --header-height: 60px;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --transition: 0.2s ease;
+        }
+        [data-theme="dark"] {
+            --bg: #111827;
+            --bg-card: #1f2937;
+            --text: #f9fafb;
+            --text-muted: #9ca3af;
+            --border: #374151;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.5);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            font-size: 16px;
+            height: 100%;
+        }
+        body {
+            font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            height: 100%;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        #app {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-width: 100vw;
+        }
+        .header {
+            height: var(--header-height);
+            background: var(--primary-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        .header h1 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header h1::before {
+            content: "🌿";
+            font-size: 1.4rem;
+        }
+        .header-actions {
+            display: flex;
+            gap: 6px;
+        }
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background var(--transition);
+            backdrop-filter: blur(4px);
+        }
+        .icon-btn:active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .main {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            padding: 12px 16px calc(var(--nav-height) + var(--safe-bottom) + 20px);
+            scroll-behavior: smooth;
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: calc(var(--nav-height) + var(--safe-bottom));
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 6px 4px var(--safe-bottom);
+            z-index: 100;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.92);
+        }
+        [data-theme="dark"] .bottom-nav {
+            background: rgba(31, 41, 55, 0.92);
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            cursor: pointer;
+            padding: 4px 6px;
+            min-width: 52px;
+            font-family: inherit;
+            transition: color var(--transition), transform 0.1s;
+            position: relative;
+        }
+        .nav-item:active {
+            transform: scale(0.92);
+        }
+        .nav-item.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .nav-item .nav-icon {
+            font-size: 1.5rem;
+            margin-bottom: 2px;
+        }
+        .nav-item.active .nav-icon {
+            filter: drop-shadow(0 2px 4px rgba(26, 95, 42, 0.3));
+        }
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 18px 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: box-shadow var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+        }
+        .card-title .badge-count {
+            font-size: 0.75rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-weight: 500;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            border: none;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 4px 12px rgba(26, 95, 42, 0.3);
+        }
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text-muted);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .btn-icon {
+            padding: 8px;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 1rem;
+            background: var(--bg-card);
+            color: var(--text);
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 95, 42, 0.12);
+        }
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            margin-bottom: 6px;
+            transition: background var(--transition);
+            cursor: default;
+            border-left: 4px solid transparent;
+        }
+        .task-item:hover {
+            background: var(--border);
+        }
+        .task-check {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition);
+            background: var(--bg-card);
+        }
+        .task-check.done {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+        .task-content {
+            flex: 1;
+            min-width: 0;
+        }
+        .task-title {
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .task-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .task-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .task-actions .btn-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 0.9rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all var(--transition);
+        }
+        .task-actions .btn-icon:hover {
+            background: rgba(220, 38, 38, 0.1);
+            color: var(--danger);
+        }
+        .task-actions .btn-icon.delete:hover {
+            background: rgba(220, 38, 38, 0.15);
+            color: var(--danger);
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        .badge-critical {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .badge-high {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+        .badge-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .badge-low {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+        .badge-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .badge-muted {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+        [data-theme="dark"] .badge-critical {
+            background: #7f1d1d;
+            color: #fecaca;
+        }
+        [data-theme="dark"] .badge-high {
+            background: #7c2d12;
+            color: #fed7aa;
+        }
+        [data-theme="dark"] .badge-medium {
+            background: #78350f;
+            color: #fde68a;
+        }
+        [data-theme="dark"] .badge-low {
+            background: #312e81;
+            color: #c7d2fe;
+        }
+        [data-theme="dark"] .badge-success {
+            background: #14532d;
+            color: #bbf7d0;
+        }
+        [data-theme="dark"] .badge-warning {
+            background: #78350f;
+            color: #fde68a;
+        }
+        [data-theme="dark"] .badge-info {
+            background: #1e3a8a;
+            color: #bfdbfe;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .stat-card {
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 16px 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .progress-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+        .tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            margin-bottom: 14px;
+            padding-bottom: 4px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .tab {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: none;
+            background: var(--bg);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-weight: 500;
+        }
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(26, 95, 42, 0.25);
+        }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal {
+            background: var(--bg-card);
+            border-radius: var(--radius) var(--radius) 0 0;
+            width: 100%;
+            max-width: 600px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 24px 20px;
+            animation: slideUp 0.25s ease;
+            box-shadow: var(--shadow-lg);
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0.5;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background var(--transition);
+        }
+        .modal-close:hover {
+            background: var(--bg);
+        }
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 18px;
+            padding-left: 18px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -18px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid var(--bg-card);
+        }
+        .timeline-time {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .timeline-content {
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            margin-top: 4px;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+        }
+        .calendar-day-header {
+            font-weight: 600;
+            padding: 6px 0;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            cursor: pointer;
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid transparent;
+            transition: all var(--transition);
+        }
+        .calendar-day:hover {
+            border-color: var(--primary);
+        }
+        .calendar-day.today {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(26, 95, 42, 0.3);
+        }
+        .calendar-day.has-tasks::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .calendar-day.today.has-tasks::after {
+            background: white;
+        }
+        .calendar-day.farm-day {
+            background: #dcfce7;
+        }
+        [data-theme="dark"] .calendar-day.farm-day {
+            background: #14532d;
+        }
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+        .week-day-cell {
+            min-height: 64px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 6px 2px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+        .week-day-cell.farm-day {
+            background: #dcfce7;
+            border-color: #86efac;
+        }
+        .week-day-cell.office {
+            background: #e0e7ff;
+            border-color: #a5b4fc;
+        }
+        [data-theme="dark"] .week-day-cell.farm-day {
+            background: #14532d;
+            border-color: #166534;
+        }
+        [data-theme="dark"] .week-day-cell.office {
+            background: #312e81;
+            border-color: #3730a3;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 32px 16px;
+            color: var(--text-muted);
+        }
+        .empty-state .icon {
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+        }
+        .toast {
+            position: fixed;
+            bottom: calc(var(--nav-height) + 24px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f2937;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            z-index: 300;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            max-width: 90%;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .undo-bar {
+            position: fixed;
+            bottom: calc(var(--nav-height) + 16px);
+            left: 16px;
+            right: 16px;
+            background: #1f2937;
+            color: white;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 150;
+            box-shadow: var(--shadow-lg);
+        }
+        .undo-bar.show {
+            display: flex;
+        }
+        .verification-needed {
+            color: var(--warning);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .streak-badge {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .fab {
+            position: fixed;
+            right: 20px;
+            bottom: calc(var(--nav-height) + 24px);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            font-size: 1.8rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 90;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform var(--transition);
+        }
+        .fab:active {
+            transform: scale(0.9);
+        }
+        @media (min-width: 768px) {
+            #app {
+                max-width: 480px;
+                margin: 0 auto;
+                border-left: 1px solid var(--border);
+                border-right: 1px solid var(--border);
+            }
+            .modal {
+                border-radius: var(--radius);
+                margin-bottom: 20px;
+                max-height: 80vh;
+            }
+            .modal-overlay {
+                align-items: center;
+            }
+        }
+        .hidden {
+            display: none !important;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .gap-1 {
+            gap: 8px;
+        }
+        .mt-1 {
+            margin-top: 8px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .text-muted {
+            color: var(--text-muted);
+        }
+        .text-danger {
+            color: var(--danger);
+        }
+        .text-success {
+            color: var(--success);
+        }
+        .fw-600 {
+            font-weight: 600;
+        }
+        .farm-day-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .farm-day-btn {
+            flex: 1;
+            min-width: 70px;
+            padding: 10px 8px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            text-align: center;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+        .farm-day-btn.selected {
+            border-color: var(--primary);
+            background: #dcfce7;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+        [data-theme="dark"] .farm-day-btn.selected {
+            background: #14532d;
+            color: #bbf7d0;
+        }
+        .list-item {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 16px 0 10px;
+            color: var(--text);
+        }
+        .ref-row {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.82rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <h1>माझे स्मार्ट नियोजन</h1>
+            <div class="header-actions">
+                <button class="icon-btn" id="btnSearch" aria-label="शोधा">🔍</button>
+                <button class="icon-btn" id="btnTheme" aria-label="थीम">🌓</button>
+            </div>
+        </header>
+
+        <main class="main" id="mainContent"></main>
+
+        <nav class="bottom-nav" role="navigation" aria-label="मुख्य नेव्हिगेशन">
+            <button class="nav-item active" data-view="dashboard" aria-label="मुख्यपृष्ठ">
+                <span class="nav-icon">🏠</span>
+                <span>मुख्य</span>
+            </button>
+            <button class="nav-item" data-view="calendar" aria-label="कॅलेंडर">
+                <span class="nav-icon">📅</span>
+                <span>कॅलेंडर</span>
+            </button>
+            <button class="nav-item" data-view="farm" aria-label="शेती">
+                <span class="nav-icon">🌳</span>
+                <span>शेती</span>
+            </button>
+            <button class="nav-item" data-view="microgreens" aria-label="मायक्रोग्रीन्स">
+                <span class="nav-icon">🌱</span>
+                <span>मायक्रो</span>
+            </button>
+            <button class="nav-item" data-view="learning" aria-label="अभ्यास">
+                <span class="nav-icon">📚</span>
+                <span>अभ्यास</span>
+            </button>
+            <button class="nav-item" data-view="more" aria-label="अधिक">
+                <span class="nav-icon">☰</span>
+                <span>अधिक</span>
+            </button>
+        </nav>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent" role="dialog" aria-modal="true"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <div class="undo-bar" id="undoBar">
+        <span id="undoText">कार्य रद्द केले</span>
+        <button class="btn btn-sm btn-secondary" id="btnUndo">पूर्ववत करा</button>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ============================================================
+            // CONSTANTS & SCHEMA
+            // ============================================================
+            const SCHEMA_VERSION = 2;
+            const STORAGE_KEY = 'mazhe_smart_niyojan_v2';
+            const DAYS_MR = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
+            const DAYS_SHORT = ['रवि', 'सोम', 'मंगळ', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+            const MONTHS_MR = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर',
+                'नोव्हेंबर', 'डिसेंबर'
+            ];
+            const FARM_ACTIVITIES = [
+                'पीक नियोजन', 'बियाणे नियोजन', 'पेरणी', 'रोपवाटिका', 'लागवड', 'आंतरमशागत', 'कोळपणी', 'नांगरणी',
+                'पाणी देणे', 'पीक पाहणी', 'किडींची पाहणी', 'रोगांची पाहणी', 'जीवामृत', 'निमास्त्र', 'दशपर्णी अर्क',
+                'आंबट ताक', 'इतर नैसर्गिक निविष्ठा', 'काढणी', 'वर्गीकरण', 'विक्री', 'शेताची देखभाल', 'यंत्रसामग्रीची देखभाल'
+            ];
+            const PRIORITIES = [
+                { id: 1, name: 'अत्यावश्यक', badge: 'badge-critical' },
+                { id: 2, name: 'जास्त', badge: 'badge-high' },
+                { id: 3, name: 'मध्यम', badge: 'badge-medium' },
+                { id: 4, name: 'कमी', badge: 'badge-low' }
+            ];
+
+            // ============================================================
+            // DATA LAYER
+            // ============================================================
+            let state = {
+                schemaVersion: SCHEMA_VERSION,
+                settings: {
+                    farmDays: [],
+                    farmCapacityHours: 5.5,
+                    farmTravelToMin: 0,
+                    farmTravelFromMin: 0,
+                    officeDays: [1, 2, 3, 4, 5],
+                    officeStart: '12:00',
+                    officeEnd: '21:00',
+                    officeBufferMin: 0,
+                    quantumDurationMin: 30,
+                    quantumPreferredTime: '07:00',
+                    aiDurationMin: 30,
+                    aiPreferredTime: '07:30',
+                    revisionDays: [1, 3, 7, 14, 30],
+                    theme: 'system',
+                    notifications: { enabled: true, beforeMin: [15, 30] },
+                    firstLaunchDone: false
+                },
+                tasks: [],
+                farmTasks: [],
+                crops: [],
+                farmSources: [],
+                farmReference: [], // read-only reference docs (e.g. ZBNF overview / intercrop models)
+                microgreenBatches: [],
+                microgreenTasks: [],
+                quantumCurriculum: [],
+                aiCurriculum: [],
+                learningProgress: { quantum: {}, ai: {}, streaks: { quantum: 0, ai: 0 }, lastStudy: { quantum: null,
+                        ai: null } },
+                projects: [],
+                notes: [],
+                history: [],
+                undoStack: [],
+                mgBatchCounter: 0
+            };
+
+            function generateId(prefix) {
+                return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+            }
+
+            function getTodayISO() {
+                const d = new Date();
+                return d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+            }
+
+            function formatDateMR(iso) {
+                if (!iso) return '';
+                const d = new Date(iso + 'T12:00:00');
+                const day = d.getDate();
+                const month = MONTHS_MR[d.getMonth()];
+                const year = d.getFullYear();
+                return `${day} ${month} ${year}`;
+            }
+
+            function formatTimeMR(t) {
+                if (!t) return '';
+                const [h, m] = t.split(':').map(Number);
+                const period = h >= 12 ? 'PM' : 'AM';
+                const h12 = h % 12 || 12;
+                return `${h12}:${String(m).padStart(2,'0')} ${period}`;
+            }
+
+            function parseTime(t) {
+                if (!t) return 0;
+                const [h, m] = t.split(':').map(Number);
+                return h * 60 + m;
+            }
+
+            function addDays(iso, n) {
+                const d = new Date(iso + 'T12:00:00');
+                d.setDate(d.getDate() + n);
+                return d.toLocaleDateString('en-CA');
+            }
+
+            function getDayOfWeek(iso) {
+                const d = new Date(iso + 'T12:00:00');
+                return d.getDay();
+            }
+
+            function escapeHtml(str) {
+                if (!str) return '';
+                return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g,
+                '&quot;');
+            }
+
+            // Flexible date parser: accepts ISO (yyyy-mm-dd) or dd/mm/yyyy, dd-mm-yyyy, etc.
+            function parseFlexibleDate(str) {
+                if (!str) return null;
+                str = String(str).trim();
+                if (!str) return null;
+                if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+                const parts = str.split(/[-\/.]/);
+                if (parts.length !== 3) return null;
+                let d, m, y;
+                if (parts[2].length === 4) { d = +parts[0]; m = +parts[1]; y = +parts[2]; }
+                else if (parts[0].length === 4) { y = +parts[0]; m = +parts[1]; d = +parts[2]; }
+                else return null;
+                if (!y || m < 1 || m > 12 || d < 1 || d > 31) return null;
+                return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+            }
+
+            // ============================================================
+            // STORAGE
+            // ============================================================
+            function saveData() {
+                try {
+                    const toSave = {
+                        schemaVersion: SCHEMA_VERSION,
+                        settings: state.settings,
+                        tasks: state.tasks,
+                        farmTasks: state.farmTasks,
+                        crops: state.crops,
+                        farmSources: state.farmSources,
+                        farmReference: state.farmReference,
+                        microgreenBatches: state.microgreenBatches,
+                        microgreenTasks: state.microgreenTasks,
+                        quantumCurriculum: state.quantumCurriculum,
+                        aiCurriculum: state.aiCurriculum,
+                        learningProgress: state.learningProgress,
+                        projects: state.projects,
+                        notes: state.notes,
+                        history: state.history.slice(-500),
+                        mgBatchCounter: state.mgBatchCounter
+                    };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+                    return true;
+                } catch (e) {
+                    showToast('माहिती जतन करताना समस्या आली.');
+                    return false;
+                }
+            }
+
+            function loadData() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return false;
+                    const data = JSON.parse(raw);
+                    if (!data || typeof data !== 'object') return false;
+                    migrateData(data);
+                    state.settings = Object.assign({}, state.settings, data.settings || {});
+                    state.tasks = data.tasks || [];
+                    state.farmTasks = data.farmTasks || [];
+                    state.crops = data.crops || [];
+                    state.farmSources = data.farmSources || [];
+                    state.farmReference = data.farmReference || [];
+                    state.microgreenBatches = data.microgreenBatches || [];
+                    state.microgreenTasks = data.microgreenTasks || [];
+                    state.quantumCurriculum = data.quantumCurriculum || [];
+                    state.aiCurriculum = data.aiCurriculum || [];
+                    state.learningProgress = Object.assign({}, state.learningProgress, data.learningProgress || {});
+                    state.projects = data.projects || [];
+                    state.notes = data.notes || [];
+                    state.history = data.history || [];
+                    state.mgBatchCounter = data.mgBatchCounter || 0;
+                    return true;
+                } catch (e) {
+                    console.error('Load error', e);
+                    return false;
+                }
+            }
+
+            function migrateData(data) {
+                if (!data.schemaVersion || data.schemaVersion < SCHEMA_VERSION) {
+                    data.schemaVersion = SCHEMA_VERSION;
+                }
+            }
+
+            function pushUndo(action) {
+                state.undoStack.push(action);
+                if (state.undoStack.length > 20) state.undoStack.shift();
+            }
+
+            function performUndo() {
+                const action = state.undoStack.pop();
+                if (!action) return;
+                if (action.type === 'delete') {
+                    const coll = state[action.collection];
+                    if (coll) {
+                        const idx = coll.findIndex(x => x.id === action.id);
+                        if (idx < 0) coll.splice(Math.min(action.index != null ? action.index : coll.length, coll.length), 0, action.item);
+                    }
+                } else if (action.type === 'status') {
+                    const coll = state[action.collection];
+                    const item = coll.find(x => x.id === action.id);
+                    if (item) item.status = action.oldStatus;
+                } else if (action.type === 'reschedule') {
+                    const coll = state[action.collection];
+                    const item = coll.find(x => x.id === action.id);
+                    if (item) {
+                        item.scheduledDate = action.oldDate;
+                        item.scheduledTime = action.oldTime;
+                    }
+                }
+                saveData();
+                renderCurrentView();
+                showToast('पूर्ववत केले');
+                document.getElementById('undoBar').classList.remove('show');
+            }
+
+            // ============================================================
+            // HELPERS
+            // ============================================================
+            function isFarmDay(dateISO) {
+                const day = getDayOfWeek(dateISO);
+                return state.settings.farmDays.includes(day);
+            }
+
+            function getFarmCapacityMinutes(dateISO) {
+                if (!isFarmDay(dateISO)) return 0;
+                return Math.round(state.settings.farmCapacityHours * 60);
+            }
+
+            function getScheduledFarmMinutes(dateISO, excludeId) {
+                return state.farmTasks
+                    .filter(t => t.scheduledDate === dateISO && t.status !== 'पूर्ण' && t.status !== 'रद्द' && t.id !== excludeId)
+                    .reduce((sum, t) => sum + (t.durationMin || 60), 0);
+            }
+
+            // Search up to ~2.5 years ahead so large bulk imports (e.g. a 2-year
+            // weekly task plan) can still find a slot instead of silently failing.
+            const FARM_SEARCH_HORIZON_DAYS = 900;
+
+            function findBestFarmSlot(task, preferredDate) {
+                const duration = task.durationMin || 60;
+                let candidates = [];
+                const start = preferredDate || getTodayISO();
+                for (let i = 0; i < FARM_SEARCH_HORIZON_DAYS; i++) {
+                    const d = addDays(start, i);
+                    if (!isFarmDay(d)) continue;
+                    if (task.dueDate && d > task.dueDate) continue;
+                    const used = getScheduledFarmMinutes(d, task.id);
+                    const cap = getFarmCapacityMinutes(d);
+                    if (used + duration <= cap) {
+                        candidates.push({ date: d, remaining: cap - used, priority: task.priority || 3 });
+                        break; // first (earliest) valid slot is what we want
+                    }
+                }
+                if (candidates.length === 0) return null;
+                candidates.sort((a, b) => {
+                    if (a.date !== b.date) return a.date.localeCompare(b.date);
+                    return b.remaining - a.remaining;
+                });
+                return candidates[0];
+            }
+
+            function scheduleFarmTask(task) {
+                const preferred = task.startDate || task.dueDate || getTodayISO();
+                let targetDate = preferred;
+                if (!isFarmDay(targetDate)) {
+                    let found = false;
+                    for (let i = 0; i < 30; i++) {
+                        const d = addDays(targetDate, i);
+                        if (isFarmDay(d)) { targetDate = d; found = true; break; }
+                    }
+                    if (!found) {
+                        return { ok: false, conflicts: [{ reason: 'उपलब्ध शेतीचा दिवस सापडला नाही.',
+                                impact: 'कार्य नियोजित करता आले नाही.',
+                                suggestion: 'सेटिंग्जमध्ये शेतीचे दिवस तपासा' }] };
+                    }
+                }
+                const slot = findBestFarmSlot(task, targetDate);
+                if (!slot) {
+                    return { ok: false, conflicts: [{ reason: 'शेती क्षमता पूर्ण भरलेली आहे.',
+                            impact: 'कोणत्याही उपलब्ध दिवशी जागा नाही.',
+                            suggestion: 'काही कामे पूर्ण करा किंवा क्षमता वाढवा' }] };
+                }
+                task.scheduledDate = slot.date;
+                task.scheduledTime = task.scheduledTime || '06:00';
+                task.status = task.status || 'नियोजित';
+                return { ok: true, task };
+            }
+
+            function markOverdue() {
+                const today = getTodayISO();
+                let changed = false;
+                [...state.tasks, ...state.farmTasks].forEach(t => {
+                    if (t.status !== 'पूर्ण' && t.status !== 'रद्द' && t.dueDate && t.dueDate < today) {
+                        if (t.status !== 'उशीर झाला') {
+                            t.status = 'उशीर झाला';
+                            changed = true;
+                        }
+                    }
+                });
+                if (changed) saveData();
+            }
+
+            function getAnalytics() {
+                const farmTotal = state.farmTasks.length;
+                const farmDone = state.farmTasks.filter(t => t.status === 'पूर्ण').length;
+                const farmPending = state.farmTasks.filter(t => t.status !== 'पूर्ण' && t.status !== 'रद्द').length;
+                const farmOverdue = state.farmTasks.filter(t => t.status === 'उशीर झाला').length;
+                const mgTotal = state.microgreenBatches.length;
+                const mgHarvested = state.microgreenBatches.filter(b => b.status === 'काढणी' || b.status === 'पूर्ण' || b
+                    .status === 'विक्री').length;
+                const qTotal = state.quantumCurriculum.length;
+                const qDone = state.quantumCurriculum.filter(t => t.completed).length;
+                const aTotal = state.aiCurriculum.length;
+                const aDone = state.aiCurriculum.filter(t => t.completed).length;
+                return {
+                    farm: { total: farmTotal, done: farmDone, pending: farmPending, overdue: farmOverdue, pct: farmTotal ?
+                            Math.round(farmDone / farmTotal * 100) : 0 },
+                    mg: { total: mgTotal, harvested: mgHarvested },
+                    quantum: { total: qTotal, done: qDone, pct: qTotal ? Math.round(qDone / qTotal * 100) : 0,
+                        streak: state.learningProgress.streaks.quantum || 0 },
+                    ai: { total: aTotal, done: aDone, pct: aTotal ? Math.round(aDone / aTotal * 100) : 0,
+                        streak: state.learningProgress.streaks.ai || 0 }
+                };
+            }
+
+            // ============================================================
+            // UI LAYER
+            // ============================================================
+            let currentView = 'dashboard';
+            let currentFarmTab = 'pending';
+
+            function showToast(msg, duration = 3000) {
+                const t = document.getElementById('toast');
+                t.textContent = msg;
+                t.classList.add('show');
+                clearTimeout(t._timeout);
+                t._timeout = setTimeout(() => t.classList.remove('show'), duration);
+            }
+
+            function openModal(html) {
+                const overlay = document.getElementById('modalOverlay');
+                const content = document.getElementById('modalContent');
+                content.innerHTML = html;
+                overlay.classList.add('show');
+            }
+
+            function closeModal() {
+                document.getElementById('modalOverlay').classList.remove('show');
+            }
+
+            function showUndo(text) {
+                document.getElementById('undoText').textContent = text;
+                document.getElementById('undoBar').classList.add('show');
+                clearTimeout(document.getElementById('undoBar')._timeout);
+                document.getElementById('undoBar')._timeout = setTimeout(() => {
+                    document.getElementById('undoBar').classList.remove('show');
+                }, 5000);
+            }
+
+            function switchView(view) {
+                currentView = view;
+                document.querySelectorAll('.nav-item').forEach(n => {
+                    n.classList.toggle('active', n.dataset.view === view);
+                });
+                renderCurrentView();
+            }
+
+            // NOTE: rendering only ever sets innerHTML. All interactivity is
+            // handled via a single set of delegated listeners attached once in
+            // initApp() — see "EVENT HANDLING (DELEGATED)" section below. This
+            // avoids the old bug where re-rendering a sub-section (like the farm
+            // tabs) re-attached duplicate listeners to unrelated buttons, causing
+            // actions (toggle / delete / save) to fire multiple times.
+            function renderCurrentView() {
+                markOverdue();
+                const main = document.getElementById('mainContent');
+                if (currentView === 'dashboard') main.innerHTML = renderDashboard();
+                else if (currentView === 'calendar') main.innerHTML = renderCalendar();
+                else if (currentView === 'farm') main.innerHTML = renderFarm();
+                else if (currentView === 'microgreens') main.innerHTML = renderMicrogreens();
+                else if (currentView === 'learning') main.innerHTML = renderLearning();
+                else if (currentView === 'more') main.innerHTML = renderMore();
+            }
+
+            // ============================================================
+            // RENDER FUNCTIONS
+            // ============================================================
+            function renderDashboard() {
+                const today = getTodayISO();
+                const analytics = getAnalytics();
+                const todayFarm = state.farmTasks.filter(t => t.scheduledDate === today && t.status !== 'पूर्ण' && t
+                    .status !== 'रद्द');
+                const todayTasks = state.tasks.filter(t => t.scheduledDate === today && t.status !== 'पूर्ण');
+                const overdue = [...state.farmTasks, ...state.tasks].filter(t => t.status === 'उशीर झाला');
+                const pending = [...state.farmTasks, ...state.tasks].filter(t => t.status === 'प्रलंबित' || t.status ===
+                    'नियोजित');
+
+                return `
+              <div class="card">
+                <div class="card-title">📅 आज — ${formatDateMR(today)}</div>
+                <div class="grid-2">
+                  <div class="stat-card"><div class="stat-value">${todayFarm.length}</div><div class="stat-label">शेती कामे</div></div>
+                  <div class="stat-card"><div class="stat-value">${todayTasks.length}</div><div class="stat-label">इतर कामे</div></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-title">⚡ जलद कृती</div>
+                <div class="btn-group">
+                  <button class="btn btn-primary btn-sm" data-action="add-farm">+ शेतीचे काम</button>
+                  <button class="btn btn-secondary btn-sm" data-action="add-mg">+ मायक्रोग्रीन बॅच</button>
+                  <button class="btn btn-secondary btn-sm" data-action="add-task">+ काम</button>
+                  <button class="btn btn-warning btn-sm" data-action="generate-week">🗓️ आठवडा तयार करा</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-title">🌳 आजची शेती ${todayFarm.length ? `<span class="badge badge-info">${todayFarm.length}</span>` : ''}</div>
+                ${todayFarm.length === 0 ? '<div class="empty-state"><div class="icon">🌾</div>आज शेतीचे काम नाही</div>' :
+                  todayFarm.map(t => renderTaskItem(t, 'farmTasks')).join('')}
+              </div>
+
+              <div class="card">
+                <div class="card-title">📚 आजचा अभ्यास</div>
+                <div class="task-item" data-action="start-quantum">
+                  <div class="task-content">
+                    <div class="task-title">⚛️ क्वांटम सायबरसिक्युरिटी — ${state.settings.quantumDurationMin} मिनिटे</div>
+                    <div class="task-meta">प्राधान्य वेळ: ${formatTimeMR(state.settings.quantumPreferredTime)} · स्ट्रीक: ${analytics.quantum.streak}</div>
+                  </div>
+                </div>
+                <div class="task-item" data-action="start-ai">
+                  <div class="task-content">
+                    <div class="task-title">🤖 AI सायबरसिक्युरिटी — ${state.settings.aiDurationMin} मिनिटे</div>
+                    <div class="task-meta">प्राधान्य वेळ: ${formatTimeMR(state.settings.aiPreferredTime)} · स्ट्रीक: ${analytics.ai.streak}</div>
+                  </div>
+                </div>
+              </div>
+
+              ${overdue.length ? `
+              <div class="card">
+                <div class="card-title" style="color:var(--danger)">⚠️ उशिराची कामे (${overdue.length})</div>
+                ${overdue.slice(0,5).map(t => renderTaskItem(t, t.activity ? 'farmTasks' : 'tasks')).join('')}
+              </div>` : ''}
+
+              <div class="card">
+                <div class="card-title">📊 प्रगती</div>
+                <div class="grid-2">
+                  <div><span class="text-muted">शेती</span> ${analytics.farm.pct}%<div class="progress-bar"><div class="progress-fill" style="width:${analytics.farm.pct}%"></div></div></div>
+                  <div><span class="text-muted">Quantum</span> ${analytics.quantum.pct}%<div class="progress-bar"><div class="progress-fill" style="width:${analytics.quantum.pct}%"></div></div></div>
+                  <div><span class="text-muted">AI</span> ${analytics.ai.pct}%<div class="progress-bar"><div class="progress-fill" style="width:${analytics.ai.pct}%"></div></div></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-title">📋 प्रलंबित (${pending.length})</div>
+                ${pending.slice(0,5).map(t => renderTaskItem(t, t.activity ? 'farmTasks' : 'tasks')).join('') || '<div class="empty-state">प्रलंबित कामे नाहीत</div>'}
+              </div>
+            `;
+            }
+
+            function renderTaskItem(t, collection) {
+                const pri = PRIORITIES.find(p => p.id === (t.priority || 3)) || PRIORITIES[2];
+                const done = t.status === 'पूर्ण';
+                const title = t.name || t.topic || 'काम';
+                return `
+              <div class="task-item" data-id="${t.id}" data-collection="${collection}" style="${done ? 'opacity:0.7;' : ''}">
+                <div class="task-check ${done ? 'done' : ''}" data-action="toggle-status">${done ? '✓' : ''}</div>
+                <div class="task-content">
+                  <div class="task-title">
+                    ${escapeHtml(title)}
+                    ${t.verification === 'needed' ? '<span class="verification-needed">स्रोताची पडताळणी आवश्यक</span>' : ''}
+                  </div>
+                  <div class="task-meta">
+                    <span class="badge ${pri.badge}">${pri.name}</span>
+                    ${t.activity ? `<span class="badge badge-info">${escapeHtml(t.activity)}</span>` : ''}
+                    ${t.scheduledDate ? `<span>📅 ${formatDateMR(t.scheduledDate)}</span>` : ''}
+                    ${t.durationMin ? `<span>⏱ ${t.durationMin} मि</span>` : ''}
+                    ${t.status === 'उशीर झाला' ? '<span class="badge badge-critical">उशीर</span>' : ''}
+                    ${t.status && t.status !== 'उशीर झाला' && t.status !== 'पूर्ण' && t.status !== 'रद्द' ? `<span class="badge badge-muted">${t.status}</span>` : ''}
+                  </div>
+                </div>
+                <div class="task-actions">
+                  <button class="btn-icon delete" data-action="delete-item" data-id="${t.id}" data-collection="${collection}" title="हटवा">🗑️</button>
+                </div>
+              </div>
+            `;
+            }
+
+            function renderCalendar() {
+                const today = getTodayISO();
+                const d = new Date(today + 'T12:00:00');
+                const year = d.getFullYear();
+                const month = d.getMonth();
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+                let calHtml = `<div class="calendar-grid">`;
+                DAYS_SHORT.forEach(ds => calHtml += `<div class="calendar-day-header">${ds}</div>`);
+                for (let i = 0; i < firstDay; i++) calHtml += `<div></div>`;
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const iso = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+                    const isToday = iso === today;
+                    const isFarm = isFarmDay(iso);
+                    const hasTasks = state.farmTasks.some(t => t.scheduledDate === iso) || state.tasks.some(t => t
+                        .scheduledDate === iso);
+                    calHtml +=
+                        `<div class="calendar-day ${isToday ? 'today' : ''} ${hasTasks ? 'has-tasks' : ''} ${isFarm ? 'farm-day' : ''}" data-date="${iso}" data-action="view-day">${day}</div>`;
+                }
+                calHtml += `</div>`;
+
+                const weekStart = addDays(today, -getDayOfWeek(today));
+                let weekHtml = `<div class="section-title" style="margin-top:16px;">साप्ताहिक नियोजन</div><div class="week-grid">`;
+                for (let i = 0; i < 7; i++) {
+                    const di = addDays(weekStart, i);
+                    const dayName = DAYS_SHORT[getDayOfWeek(di)];
+                    const isFarm = isFarmDay(di);
+                    const isOffice = state.settings.officeDays.includes(getDayOfWeek(di));
+                    const farmCount = state.farmTasks.filter(t => t.scheduledDate === di).length;
+                    weekHtml += `<div class="week-day-cell ${isFarm ? 'farm-day' : ''} ${isOffice ? 'office' : ''}">
+                    <div class="fw-600">${dayName}</div>
+                    <div>${di.slice(8)}</div>
+                    ${isFarm ? '<div>🌳</div>' : ''}
+                    ${isOffice ? '<div>💼</div>' : ''}
+                    ${farmCount ? `<div>${farmCount}</div>` : ''}
+                  </div>`;
+                }
+                weekHtml += `</div>`;
+
+                return `
+              <div class="card">
+                <div class="card-title">${MONTHS_MR[month]} ${year}</div>
+                ${calHtml}
+              </div>
+              <div class="card">${weekHtml}</div>
+              <div class="card">
+                <div class="card-title">⏳ आजची वेळरेषा</div>
+                ${renderDayTimeline(today)}
+              </div>
+            `;
+            }
+
+            function renderDayTimeline(dateISO) {
+                const items = [];
+                if (state.settings.officeDays.includes(getDayOfWeek(dateISO))) {
+                    items.push({ time: state.settings.officeStart, end: state.settings.officeEnd, title: '💼 कार्यालय',
+                        type: 'office' });
+                }
+                state.farmTasks.filter(t => t.scheduledDate === dateISO).forEach(t => {
+                    items.push({ time: t.scheduledTime || '06:00', title: '🌳 ' + t.name, type: 'farm', id: t.id });
+                });
+                items.push({ time: state.settings.quantumPreferredTime, title: '⚛️ Quantum अभ्यास', type: 'learning' });
+                items.push({ time: state.settings.aiPreferredTime, title: '🤖 AI अभ्यास', type: 'learning' });
+                items.sort((a, b) => parseTime(a.time) - parseTime(b.time));
+
+                if (items.length === 0) return '<div class="empty-state">आज काही नियोजित नाही</div>';
+                return '<div class="timeline">' + items.map(i => `
+                <div class="timeline-item">
+                  <div class="timeline-time">${formatTimeMR(i.time)}${i.end ? ' – ' + formatTimeMR(i.end) : ''}</div>
+                  <div class="timeline-content">${escapeHtml(i.title)}</div>
+                </div>
+              `).join('') + '</div>';
+            }
+
+            function renderFarm() {
+                const analytics = getAnalytics();
+                const farmDaysStr = state.settings.farmDays.map(d => DAYS_MR[d]).join(', ');
+                const tabs = [
+                    { id: 'pending', label: 'प्रलंबित' },
+                    { id: 'scheduled', label: 'नियोजित' },
+                    { id: 'done', label: 'पूर्ण' },
+                    { id: 'all', label: 'सर्व' }
+                ];
+                return `
+              <div class="card">
+                <div class="card-title">🌳 शेती नियोजन</div>
+                <div class="text-muted" style="margin-bottom:8px;">
+                  शेतीचे दिवस: <strong>${farmDaysStr || 'निवडलेले नाहीत'}</strong><br>
+                  क्षमता: ${state.settings.farmCapacityHours} तास/दिवस
+                </div>
+                <div class="grid-2">
+                  <div class="stat-card"><div class="stat-value">${analytics.farm.done}</div><div class="stat-label">पूर्ण</div></div>
+                  <div class="stat-card"><div class="stat-value">${analytics.farm.pending}</div><div class="stat-label">प्रलंबित</div></div>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-primary btn-sm" data-action="add-farm">+ काम</button>
+                  <button class="btn btn-secondary btn-sm" data-action="manage-crops">🌾 पीक संग्रह</button>
+                  <button class="btn btn-secondary btn-sm" data-action="manage-sources">📚 स्रोत</button>
+                  <button class="btn btn-outline btn-sm" data-action="export-csv-farm">📤 CSV निर्यात</button>
+                  <button class="btn btn-outline btn-sm" data-action="import-csv-farm">📥 १ CSV आयात</button>
+                  <button class="btn btn-secondary btn-sm" data-action="import-csv-farm-bulk">📥 ZBNF सर्व फाइल्स (एकत्र)</button>
+                  <button class="btn btn-danger btn-sm" data-action="delete-all-farm">🗑️ सर्व हटवा</button>
+                </div>
+              </div>
+
+              ${state.farmReference.length ? `
+              <div class="card">
+                <div class="card-title">📖 संदर्भ फाइल्स (शेड्युल केलेले नाहीत)</div>
+                ${state.farmReference.map(r => `
+                  <div class="list-item" data-action="view-reference" data-id="${r.id}" style="cursor:pointer;">
+                    <div>${escapeHtml(r.title)} <span class="text-muted" style="font-size:0.78rem;">(${r.rows.length} ओळी)</span></div>
+                    <div>›</div>
+                  </div>
+                `).join('')}
+              </div>` : ''}
+
+              <div class="tabs" id="farmTabs">
+                ${tabs.map(t => `<button class="tab ${currentFarmTab === t.id ? 'active' : ''}" data-action="switch-farm-tab" data-tab="${t.id}">${t.label}</button>`).join('')}
+              </div>
+              <div class="card" id="farmTaskList">
+                ${renderFarmTaskList(currentFarmTab)}
+              </div>
+            `;
+            }
+
+            function renderFarmTaskList(filter) {
+                let list = state.farmTasks;
+                if (filter === 'pending') list = list.filter(t => t.status === 'प्रलंबित' || t.status === 'नियोजित' || t
+                    .status === 'उशीर झाला');
+                else if (filter === 'scheduled') list = list.filter(t => t.scheduledDate && t.status !== 'पूर्ण' && t
+                    .status !== 'रद्द');
+                else if (filter === 'done') list = list.filter(t => t.status === 'पूर्ण');
+                if (list.length === 0) return '<div class="empty-state">कामे नाहीत</div>';
+                return list.map(t => renderTaskItem(t, 'farmTasks')).join('');
+            }
+
+            function renderMicrogreens() {
+                const batches = state.microgreenBatches;
+                return `
+              <div class="card">
+                <div class="card-title">🌱 मायक्रोग्रीन्स</div>
+                <div class="grid-2">
+                  <div class="stat-card"><div class="stat-value">${batches.length}</div><div class="stat-label">एकूण बॅच</div></div>
+                  <div class="stat-card"><div class="stat-value">${batches.filter(b => b.status === 'पूर्ण' || b.status === 'विक्री').length}</div><div class="stat-label">पूर्ण/विक्री</div></div>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-primary btn-sm" data-action="add-mg">+ नवीन बॅच</button>
+                  <button class="btn btn-outline btn-sm" data-action="export-csv-mg">📤 CSV निर्यात</button>
+                  <button class="btn btn-outline btn-sm" data-action="import-csv-mg">📥 CSV आयात</button>
+                  <button class="btn btn-danger btn-sm" data-action="delete-all-mg">🗑️ सर्व हटवा</button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">सक्रिय बॅच</div>
+                ${batches.length === 0 ? '<div class="empty-state">बॅच नाहीत</div>' :
+                  batches.map(b => `
+                    <div class="task-item" data-id="${b.id}" data-collection="microgreenBatches" style="border-left-color: var(--primary);">
+                      <div class="task-content">
+                        <div class="task-title">${escapeHtml(b.name)} · ${b.batchId}</div>
+                        <div class="task-meta">
+                          <span class="badge badge-info">${escapeHtml(b.status)}</span>
+                          <span>पेरणी: ${b.sowDate ? formatDateMR(b.sowDate) : '—'}</span>
+                          ${b.expectedHarvest ? `<span>काढणी: ${formatDateMR(b.expectedHarvest)}</span>` : ''}
+                        </div>
+                      </div>
+                      <div class="task-actions">
+                        <button class="btn-icon delete" data-action="delete-item" data-id="${b.id}" data-collection="microgreenBatches" title="हटवा">🗑️</button>
+                      </div>
+                    </div>
+                  `).join('')}
+              </div>
+            `;
+            }
+
+            function renderLearning() {
+                const analytics = getAnalytics();
+                const nextQ = state.quantumCurriculum.find(t => !t.completed);
+                const nextA = state.aiCurriculum.find(t => !t.completed);
+                return `
+              <div class="card learning-card">
+                <div class="card-title">⚛️ क्वांटम सायबरसिक्युरिटी</div>
+                <div class="flex-between">
+                  <span>प्रगती: ${analytics.quantum.pct}%</span>
+                  <span class="streak-badge">🔥 ${analytics.quantum.streak} दिवस</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${analytics.quantum.pct}%"></div></div>
+                ${nextQ ? `<div class="mt-1"><strong>पुढील:</strong> ${escapeHtml(nextQ.topic)}</div>
+                  <button class="btn btn-primary btn-sm mt-1" data-action="start-quantum">अभ्यास सुरू करा</button>` :
+                  '<div class="mt-1 text-success">सर्व विषय पूर्ण!</div>'}
+                <div class="btn-group mt-1">
+                  <button class="btn btn-secondary btn-sm" data-action="view-quantum-curriculum">अभ्यासक्रम पहा</button>
+                  <button class="btn btn-outline btn-sm" data-action="export-csv-quantum">📤 CSV</button>
+                  <button class="btn btn-outline btn-sm" data-action="import-csv-quantum">📥 CSV</button>
+                  <button class="btn btn-danger btn-sm" data-action="delete-all-quantum">🗑️</button>
+                </div>
+              </div>
+
+              <div class="card learning-card">
+                <div class="card-title">🤖 सायबरसिक्युरिटीमधील AI</div>
+                <div class="flex-between">
+                  <span>प्रगती: ${analytics.ai.pct}%</span>
+                  <span class="streak-badge">🔥 ${analytics.ai.streak} दिवस</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${analytics.ai.pct}%"></div></div>
+                ${nextA ? `<div class="mt-1"><strong>पुढील:</strong> Level ${nextA.level} — ${escapeHtml(nextA.topic)}</div>
+                  <button class="btn btn-primary btn-sm mt-1" data-action="start-ai">अभ्यास सुरू करा</button>` :
+                  '<div class="mt-1 text-success">सर्व विषय पूर्ण!</div>'}
+                <div class="btn-group mt-1">
+                  <button class="btn btn-secondary btn-sm" data-action="view-ai-curriculum">अभ्यासक्रम पहा</button>
+                  <button class="btn btn-outline btn-sm" data-action="export-csv-ai">📤 CSV</button>
+                  <button class="btn btn-outline btn-sm" data-action="import-csv-ai">📥 CSV</button>
+                  <button class="btn btn-danger btn-sm" data-action="delete-all-ai">🗑️</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-title">🛠️ प्रकल्प</div>
+                <button class="btn btn-secondary btn-sm" data-action="add-project">+ प्रकल्प जोडा</button>
+                ${state.projects.length === 0 ? '<div class="empty-state">प्रकल्प नाहीत</div>' :
+                  state.projects.map(p => `
+                    <div class="task-item" data-id="${p.id}" data-collection="projects">
+                      <div class="task-content">
+                        <div class="task-title">${escapeHtml(p.name)}</div>
+                        <div class="task-meta">${escapeHtml(p.status)}</div>
+                      </div>
+                      <div class="task-actions">
+                        <button class="btn-icon delete" data-action="delete-item" data-id="${p.id}" data-collection="projects" title="हटवा">🗑️</button>
+                      </div>
+                    </div>
+                  `).join('')}
+              </div>
+            `;
+            }
+
+            function renderMore() {
+                return `
+              <div class="card">
+                <div class="card-title">⚙️ सेटिंग्ज</div>
+                <div class="list-item" data-action="open-settings" style="cursor:pointer;"><div>⚙️ सेटिंग्ज</div><div>›</div></div>
+                <div class="list-item" data-action="open-analytics" style="cursor:pointer;"><div>📊 विश्लेषण</div><div>›</div></div>
+                <div class="list-item" data-action="open-weekly-review" style="cursor:pointer;"><div>🔍 साप्ताहिक आढावा</div><div>›</div></div>
+                <div class="list-item" data-action="export-backup" style="cursor:pointer;"><div>💾 बॅकअप घ्या</div><div>›</div></div>
+                <div class="list-item" data-action="import-backup" style="cursor:pointer;"><div>♻️ बॅकअप पुनर्संचयित करा</div><div>›</div></div>
+                <div class="list-item" data-action="reset-data" style="color:var(--danger);cursor:pointer;"><div>🗑️ सर्व डेटा हटवा</div><div>›</div></div>
+              </div>
+              <div class="card">
+                <div class="card-title">📄 माहिती</div>
+                <p class="text-muted" style="font-size:0.9rem;">
+                  माझे स्मार्ट नियोजन<br>
+                  शेती • मायक्रोग्रीन्स • कार्यालय • क्वांटम • AI सायबरसिक्युरिटी<br><br>
+                  सर्व डेटा स्थानिक (localStorage) मध्ये सुरक्षित आहे.
+                </p>
+              </div>
+            `;
+            }
+
+            // ============================================================
+            // MODAL FORMS & ACTIONS
+            // ============================================================
+            function showAddFarmTask() {
+                const cropOptions = state.crops.map(c =>
+                    `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('');
+                const actOptions = FARM_ACTIVITIES.map(a => `<option value="${a}">${a}</option>`).join('');
+                openModal(`
+                <div class="modal-header">
+                  <div class="modal-title">शेतीचे काम जोडा</div>
+                  <button class="modal-close" data-action="close-modal">×</button>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">कामाचे नाव *</label>
+                  <input class="form-input" id="ftName" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">क्रिया</label>
+                  <select class="form-select" id="ftActivity">${actOptions}</select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">पीक</label>
+                  <select class="form-select" id="ftCrop"><option value="">—</option>${cropOptions}</select>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label">प्राधान्य</label>
+                    <select class="form-select" id="ftPriority">
+                      ${PRIORITIES.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">कालावधी (मिनिटे)</label>
+                    <input class="form-input" type="number" id="ftDuration" value="60" min="15" max="360">
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label">सुरुवात तारीख</label>
+                    <input class="form-input" type="date" id="ftStart" value="${getTodayISO()}">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">अंतिम तारीख</label>
+                    <input class="form-input" type="date" id="ftDue">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">नोंदी</label>
+                  <textarea class="form-textarea" id="ftNotes"></textarea>
+                </div>
+                <button class="btn btn-primary btn-block" data-action="save-farm-task">जतन करा</button>
+              `);
+            }
+
+            function saveFarmTask() {
+                const nameEl = document.getElementById('ftName');
+                const name = nameEl ? nameEl.value.trim() : '';
+                if (!name) { showToast('कामाचे नाव आवश्यक आहे'); return; }
+                const task = {
+                    id: generateId('ft'),
+                    name,
+                    activity: document.getElementById('ftActivity').value,
+                    crop: document.getElementById('ftCrop').value,
+                    priority: parseInt(document.getElementById('ftPriority').value),
+                    durationMin: parseInt(document.getElementById('ftDuration').value) || 60,
+                    startDate: document.getElementById('ftStart').value || getTodayISO(),
+                    dueDate: document.getElementById('ftDue').value || null,
+                    farmDayRequired: true,
+                    recurrence: 'none',
+                    status: 'प्रलंबित',
+                    verification: 'needed',
+                    notes: document.getElementById('ftNotes').value,
+                    scheduledDate: null,
+                    scheduledTime: null
+                };
+                const res = scheduleFarmTask(task);
+                state.farmTasks.push(task);
+                saveData();
+                closeModal();
+                if (res.ok) {
+                    showToast('शेतीचे काम नियोजित: ' + formatDateMR(task.scheduledDate));
+                } else {
+                    showToast('काम जोडले, पण संघर्ष आहे. तपासा.');
+                }
+                renderCurrentView();
+            }
+
+            function showAddMGBatch() {
+                openModal(`
+                <div class="modal-header">
+                  <div class="modal-title">नवीन मायक्रोग्रीन बॅच</div>
+                  <button class="modal-close" data-action="close-modal">×</button>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">मायक्रोग्रीनचे नाव *</label>
+                  <input class="form-input" id="mgName" placeholder="उदा. मूळा, कोथिंबीर">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">ट्रे क्रमांक</label>
+                  <input class="form-input" id="mgTray">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">पेरणी तारीख</label>
+                  <input class="form-input" type="date" id="mgSow" value="${getTodayISO()}">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">अपेक्षित काढणी तारीख</label>
+                  <input class="form-input" type="date" id="mgHarvest">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">नोंदी</label>
+                  <textarea class="form-textarea" id="mgNotes"></textarea>
+                </div>
+                <button class="btn btn-primary btn-block" data-action="save-mg-batch">बॅच तयार करा</button>
+              `);
+            }
+
+            function saveMGBatch() {
+                const nameEl = document.getElementById('mgName');
+                const name = nameEl ? nameEl.value.trim() : '';
+                if (!name) { showToast('नाव आवश्यक आहे'); return; }
+                state.mgBatchCounter++;
+                const year = new Date().getFullYear();
+                const batchId = `MG-${year}-${String(state.mgBatchCounter).padStart(3,'0')}`;
+                const batch = {
+                    id: generateId('mg'),
+                    batchId,
+                    name,
+                    tray: document.getElementById('mgTray').value,
+                    sowDate: document.getElementById('mgSow').value,
+                    expectedHarvest: document.getElementById('mgHarvest').value || null,
+                    status: 'तयारी',
+                    medium: '',
+                    notes: document.getElementById('mgNotes').value,
+                    yield: null,
+                    waste: null,
+                    sales: null,
+                    revenue: null,
+                    createdAt: getTodayISO()
+                };
+                state.microgreenBatches.push(batch);
+                saveData();
+                closeModal();
+                showToast('बॅच तयार: ' + batchId);
+                renderCurrentView();
+            }
+
+            // ============================================================
+            // DELETE
+            // ============================================================
+            function deleteItem(id, collection) {
+                const coll = state[collection];
+                if (!coll) return;
+                const idx = coll.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                const item = coll[idx];
+                pushUndo({ type: 'delete', collection, id, item, index: idx });
+                coll.splice(idx, 1);
+                saveData();
+                showUndo('हटवले');
+                renderCurrentView();
+            }
+
+            function deleteAllItems(collection) {
+                const coll = state[collection];
+                if (!coll || !coll.length) { showToast('हटवण्यासाठी काहीच नाही'); return; }
+                if (!confirm(`सर्व ${coll.length} आयटम हटवायचे?`)) return;
+                coll.length = 0;
+                saveData();
+                showToast('सर्व हटवले');
+                renderCurrentView();
+            }
+
+            // ============================================================
+            // CSV PARSER (robust: quoted fields, embedded commas/newlines, BOM)
+            // Returns { headers: [...], data: [ {header: value, ...}, ... ] }
+            // ============================================================
+            function parseCSV(text) {
+                text = String(text || '').replace(/^\uFEFF/, '');
+                const rows = [];
+                let i = 0, field = '', row = [], inQ = false;
+                while (i < text.length) {
+                    const c = text[i];
+                    if (inQ) {
+                        if (c === '"') {
+                            if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
+                            inQ = false; i++; continue;
+                        }
+                        field += c; i++; continue;
+                    }
+                    if (c === '"') { inQ = true; i++; continue; }
+                    if (c === ',') { row.push(field); field = ''; i++; continue; }
+                    if (c === '\r') { i++; continue; }
+                    if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; i++; continue; }
+                    field += c; i++;
+                }
+                if (field !== '' || row.length) { row.push(field); rows.push(row); }
+                if (rows.length < 2) return { headers: [], data: [] };
+                const headers = rows[0].map(h => h.trim());
+                const data = rows.slice(1)
+                    .filter(r => r.some(c => (c || '').trim()))
+                    .map(r => {
+                        const o = {};
+                        headers.forEach((h, idx) => { o[h] = (r[idx] || '').trim(); });
+                        return o;
+                    });
+                return { headers, data };
+            }
+
+            // Case-insensitive, fuzzy column finder: tries exact match first,
+            // then falls back to "header contains candidate" matching. This is
+            // what makes CSV import work with real-world files whose headers
+            // don't exactly match our internal field names.
+            function findCol(headers, candidates) {
+                for (const cand of candidates) {
+                    const c = cand.toLowerCase();
+                    for (const h of headers) { if (h.toLowerCase() === c) return h; }
+                }
+                for (const cand of candidates) {
+                    const c = cand.toLowerCase();
+                    for (const h of headers) { if (h.toLowerCase().indexOf(c) !== -1) return h; }
+                }
+                return null;
+            }
+
+            function pickFile(accept, callback) {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = accept || '.csv,text/csv,text/plain';
+                input.onchange = () => {
+                    const file = input.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = e => {
+                        try { callback(parseCSV(e.target.result), file.name); }
+                        catch (err) { showToast('CSV वाचताना चूक: ' + file.name); console.error(err); }
+                    };
+                    reader.onerror = () => showToast('फाइल वाचता आली नाही: ' + file.name);
+                    reader.readAsText(file, 'UTF-8');
+                };
+                input.click();
+            }
+
+            function pickFiles(accept, callback) {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = accept || '.csv,text/csv,text/plain';
+                input.multiple = true;
+                input.onchange = () => {
+                    const files = Array.prototype.slice.call(input.files || []);
+                    if (!files.length) return;
+                    const out = [];
+                    let idx = 0;
+                    function next() {
+                        if (idx >= files.length) { callback(out); return; }
+                        const f = files[idx];
+                        const reader = new FileReader();
+                        reader.onload = e => {
+                            try { out.push({ name: f.name, result: parseCSV(e.target.result) }); }
+                            catch (err) { console.error(err); showToast('वाचताना चूक: ' + f.name); }
+                            idx++; next();
+                        };
+                        reader.onerror = () => { idx++; next(); };
+                        reader.readAsText(f, 'UTF-8');
+                    }
+                    next();
+                };
+                input.click();
+            }
+
+            // --- Flexible per-collection CSV importers -------------------------------
+
+            function importFarmRows(result, filename, categoryLabel) {
+                const headers = result.headers, data = result.data;
+                if (!data.length) return 0;
+                const colName = findCol(headers, ['name', 'task', 'काम', 'कार्य', 'activity', 'title', 'description', 'item', 'practice']) || headers[0];
+                const colActivity = findCol(headers, ['activity', 'type', 'category', 'practice']);
+                const colCrop = findCol(headers, ['crop', 'पीक']);
+                const colPriority = findCol(headers, ['priority', 'प्राधान्य']);
+                const colDuration = findCol(headers, ['durationmin', 'duration', 'mins', 'minutes', 'time', 'मिनिटे']);
+                const colStart = findCol(headers, ['startdate', 'start', 'weekstart', 'week', 'date']);
+                const colDue = findCol(headers, ['duedate', 'due', 'deadline']);
+                const colNotes = findCol(headers, ['notes', 'note', 'remark', 'description', 'details']);
+                let added = 0;
+                data.forEach(row => {
+                    let name = (colName ? row[colName] : '') || '';
+                    if (!name || name.length < 2) {
+                        const parts = headers.slice(0, 3).map(h => row[h]).filter(Boolean);
+                        name = parts.join(' - ');
+                    }
+                    if (!name || name.length < 2) return;
+                    let mins = colDuration ? (parseInt(row[colDuration], 10) || 60) : 60;
+                    if (mins > 480) mins = 90;
+                    const task = {
+                        id: generateId('ft'),
+                        name: name.trim(),
+                        activity: (colActivity ? row[colActivity] : '') || categoryLabel || '',
+                        crop: colCrop ? row[colCrop] : '',
+                        priority: colPriority ? (parseInt(row[colPriority], 10) || 3) : 3,
+                        durationMin: mins,
+                        startDate: (colStart ? parseFlexibleDate(row[colStart]) : null) || getTodayISO(),
+                        dueDate: colDue ? parseFlexibleDate(row[colDue]) : null,
+                        farmDayRequired: true,
+                        recurrence: 'none',
+                        status: 'प्रलंबित',
+                        verification: 'needed',
+                        notes: (colNotes ? row[colNotes] : '') + (categoryLabel ? ' | ' + categoryLabel : '') + (filename ? ' | ' + filename : ''),
+                        scheduledDate: colStart && isFarmDay(parseFlexibleDate(row[colStart]) || '') ? parseFlexibleDate(row[colStart]) : null,
+                        scheduledTime: null
+                    };
+                    scheduleFarmTask(task);
+                    state.farmTasks.push(task);
+                    added++;
+                });
+                return added;
+            }
+
+            function importFarmCSV(result, filename) {
+                const added = importFarmRows(result, filename, 'ZBNF');
+                saveData();
+                showToast('शेती: ' + added + ' कामे आयात व नियोजित');
+                currentView = 'farm';
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === 'farm'));
+                renderCurrentView();
+            }
+
+            // Detects which of the ZBNF_1..8 files this is by filename, and
+            // routes it either into scheduled farm tasks, or (for informational
+            // files like Overview / Intercrop Models) into a read-only reference
+            // card instead of trying to schedule non-task rows.
+            const ZBNF_TYPES = [
+                { test: /overview/i, label: 'विहंगावलोकन (Overview)', kind: 'reference' },
+                { test: /recipe/i, label: 'ZBNF प्रिपरेशन (जीवामृत/निमास्त्र इ.)', kind: 'task' },
+                { test: /planting[_ ]?trees|planting/i, label: 'झाडे लागवड', kind: 'task' },
+                { test: /seasonal[_ ]?crops|seasonal/i, label: 'हंगामी पिके', kind: 'task' },
+                { test: /2year|weekly[_ ]?tasks|weekly/i, label: 'साप्ताहिक कामे (२ वर्षे)', kind: 'task' },
+                { test: /existing[_ ]?care|existing/i, label: 'विद्यमान झाडे/पिके निगा', kind: 'task' },
+                { test: /intercrop/i, label: 'इंटरक्रॉप मॉडेल्स', kind: 'reference' },
+                { test: /checklist/i, label: 'चेकलिस्ट', kind: 'task' }
+            ];
+            function detectZBNFType(filename) {
+                for (const t of ZBNF_TYPES) { if (t.test.test(filename)) return t; }
+                return { label: 'ZBNF', kind: 'task' };
+            }
+
+            function importFarmBundle(files) {
+                if (!files || !files.length) return;
+                let addedTasks = 0, addedRef = 0;
+                files.forEach(f => {
+                    const type = detectZBNFType(f.name);
+                    if (type.kind === 'reference') {
+                        if (f.result.data && f.result.data.length) {
+                            state.farmReference.push({
+                                id: generateId('ref'),
+                                title: type.label,
+                                filename: f.name,
+                                headers: f.result.headers,
+                                rows: f.result.data
+                            });
+                            addedRef++;
+                        }
+                    } else {
+                        addedTasks += importFarmRows(f.result, f.name, type.label);
+                    }
+                });
+                saveData();
+                showToast('ZBNF आयात: ' + addedTasks + ' कामे शेड्युल, ' + addedRef + ' संदर्भ फाइल्स');
+                currentView = 'farm';
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === 'farm'));
+                renderCurrentView();
+            }
+
+            function importMGCSV(result, filename) {
+                const headers = result.headers, data = result.data;
+                if (!data.length) { showToast('रिकामे CSV'); return; }
+                const colName = findCol(headers, ['name', 'crop', 'variety', 'batch', 'नाव']) || headers[0];
+                const colTray = findCol(headers, ['tray', 'location']);
+                const colSow = findCol(headers, ['sowdate', 'sow', 'date', 'planting']);
+                const colHarvest = findCol(headers, ['harvest', 'expectedharvest']);
+                const colStatus = findCol(headers, ['status', 'stage']);
+                const colNotes = findCol(headers, ['notes', 'note']);
+                let added = 0;
+                data.forEach(row => {
+                    const name = colName ? row[colName] : '';
+                    if (!name) return;
+                    state.mgBatchCounter++;
+                    const year = new Date().getFullYear();
+                    state.microgreenBatches.push({
+                        id: generateId('mg'),
+                        batchId: `MG-${year}-${String(state.mgBatchCounter).padStart(3,'0')}`,
+                        name: name.trim(),
+                        tray: colTray ? row[colTray] : '',
+                        sowDate: colSow ? (parseFlexibleDate(row[colSow]) || getTodayISO()) : getTodayISO(),
+                        expectedHarvest: colHarvest ? parseFlexibleDate(row[colHarvest]) : null,
+                        status: (colStatus ? row[colStatus] : '') || 'तयारी',
+                        notes: (colNotes ? row[colNotes] : '') + (filename ? ' | ' + filename : '')
+                    });
+                    added++;
+                });
+                saveData();
+                showToast('मायक्रो: ' + added + ' बॅच आयात');
+                currentView = 'microgreens';
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === 'microgreens'));
+                renderCurrentView();
+            }
+
+            function importQuantumCSV(result) {
+                const headers = result.headers, data = result.data;
+                if (!data.length) { showToast('रिकामे CSV'); return; }
+                const colTopic = findCol(headers, ['topic', 'chapter']);
+                const colModule = findCol(headers, ['module']);
+                const colOrder = findCol(headers, ['order', 'day']);
+                const colStatus = findCol(headers, ['status', 'completed']);
+                if (!colTopic && !colModule) { showToast('Topic/Chapter कॉलम सापडला नाही'); return; }
+                let added = 0;
+                data.forEach((row, i) => {
+                    const topic = (colTopic ? row[colTopic] : '') || (colModule ? row[colModule] : '');
+                    if (!topic) return;
+                    state.quantumCurriculum.push({
+                        id: generateId('q'),
+                        module: colModule ? row[colModule] : '',
+                        topic: topic.trim(),
+                        durationMin: state.settings.quantumDurationMin,
+                        order: colOrder ? (parseInt(row[colOrder], 10) || i + 1) : i + 1,
+                        completed: colStatus ? /completed|पूर्ण|true/i.test(row[colStatus] || '') : false
+                    });
+                    added++;
+                });
+                state.quantumCurriculum.sort((a, b) => a.order - b.order);
+                saveData();
+                showToast('Quantum: ' + added + ' विषय आयात');
+                currentView = 'learning';
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === 'learning'));
+                renderCurrentView();
+            }
+
+            function importAICSV(result) {
+                const headers = result.headers, data = result.data;
+                if (!data.length) { showToast('रिकामे CSV'); return; }
+                const colTopic = findCol(headers, ['topic', 'chapter']);
+                const colLevel = findCol(headers, ['level']);
+                const colModule = findCol(headers, ['module']);
+                const colOrder = findCol(headers, ['order']);
+                if (!colTopic) { showToast('Topic कॉलम सापडला नाही'); return; }
+                let added = 0;
+                data.forEach((row, i) => {
+                    const topic = row[colTopic];
+                    if (!topic) return;
+                    state.aiCurriculum.push({
+                        id: generateId('ai'),
+                        level: colLevel ? (parseInt(row[colLevel], 10) || 1) : 1,
+                        module: colModule ? row[colModule] : '',
+                        topic: topic.trim(),
+                        durationMin: state.settings.aiDurationMin,
+                        order: colOrder ? (parseInt(row[colOrder], 10) || i + 1) : i + 1,
+                        completed: false
+                    });
+                    added++;
+                });
+                saveData();
+                showToast('AI: ' + added + ' विषय आयात');
+                currentView = 'learning';
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === 'learning'));
+                renderCurrentView();
+            }
+
+            function viewReference(id) {
+                const ref = state.farmReference.find(r => r.id === id);
+                if (!ref) return;
+                const cols = ref.headers.slice(0, 4);
+                const rowsHtml = ref.rows.slice(0, 300).map(row =>
+                    `<div class="ref-row">${cols.map(c => escapeHtml(row[c])).filter(Boolean).join(' — ')}</div>`
+                ).join('');
+                openModal(`
+                <div class="modal-header">
+                  <div class="modal-title">${escapeHtml(ref.title)}</div>
+                  <button class="modal-close" data-action="close-modal">×</button>
+                </div>
+                <div class="text-muted" style="font-size:0.8rem;margin-bottom:8px;">${escapeHtml(ref.filename)} · ${ref.rows.length} ओळी (संदर्भासाठी — शेड्युल केलेले नाही)</div>
+                <div style="max-height:60vh;overflow-y:auto;">${rowsHtml}</div>
+              `);
+            }
+
+            // --- CSV Export (unchanged behaviour, still generic) ----------------------
+            function exportCSV(collection, fields, filename) {
+                const data = state[collection];
+                if (!data || !data.length) { showToast('निर्यात करण्यासाठी डेटा नाही'); return; }
+                let csv = fields.join(',') + '\n';
+                data.forEach(row => {
+                    const vals = fields.map(f => {
+                        let val = row[f] !== undefined ? row[f] : '';
+                        if (val === null || val === undefined) val = '';
+                        val = String(val);
+                        if (val.includes(',') || val.includes('"') || val.includes('\n')) {
+                            val = '"' + val.replace(/"/g, '""') + '"';
+                        }
+                        return val;
+                    });
+                    csv += vals.join(',') + '\n';
+                });
+                const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${filename}-${getTodayISO()}.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('CSV निर्यात झाली');
+            }
+
+            // ============================================================
+            // SETTINGS
+            // ============================================================
+            function showSettings() {
+                const s = state.settings;
+                const dayBtns = DAYS_MR.map((d, i) =>
+                    `<button type="button" class="farm-day-btn ${s.farmDays.includes(i) ? 'selected' : ''}" data-action="toggle-farmday" data-day="${i}">${d}</button>`
+                ).join('');
+                openModal(`
+                <div class="modal-header">
+                  <div class="modal-title">⚙️ सेटिंग्ज</div>
+                  <button class="modal-close" data-action="close-modal">×</button>
+                </div>
+                <div class="section-title">🌳 शेती</div>
+                <div class="form-group">
+                  <label class="form-label">नेमके 3 शेतीचे दिवस निवडा *</label>
+                  <div class="farm-day-selector" id="farmDaySelector">${dayBtns}</div>
+                  <p class="text-muted" style="font-size:0.8rem;margin-top:4px;" id="farmDayCount">सध्या: ${s.farmDays.length} निवडले</p>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">शेती क्षमता (तास/दिवस)</label>
+                  <input class="form-input" type="number" id="setFarmCap" value="${s.farmCapacityHours}" min="1" max="12" step="0.5">
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label">जाण्याचा वेळ (मि)</label>
+                    <input class="form-input" type="number" id="setTravelTo" value="${s.farmTravelToMin}" min="0">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">परतण्याचा वेळ (मि)</label>
+                    <input class="form-input" type="number" id="setTravelFrom" value="${s.farmTravelFromMin}" min="0">
+                  </div>
+                </div>
+                <div class="section-title">💼 कार्यालय</div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label">सुरुवात</label>
+                    <input class="form-input" type="time" id="setOfficeStart" value="${s.officeStart}">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">समाप्ती</label>
+                    <input class="form-input" type="time" id="setOfficeEnd" value="${s.officeEnd}">
+                  </div>
+                </div>
+                <div class="section-title">⚛️ Quantum</div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label">कालावधी (मि)</label>
+                    <input class="form-input" type="number" id="setQDur" value="${s.quantumDurationMin}" min="10" max="120">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">प्राधान्य वेळ</label>
+                    <input class="form-input" type="time" id="setQTime" value="${s.quantumPreferredTime}">
+                  </div>
+                </div>
+                <div class="section-title">🤖 AI Cybersecurity</div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label">कालावधी (मि)</label>
+                    <input class="form-input" type="number" id="setADur" value="${s.aiDurationMin}" min="10" max="120">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">प्राधान्य वेळ</label>
+                    <input class="form-input" type="time" id="setATime" value="${s.aiPreferredTime}">
+                  </div>
+                </div>
+                <div class="section-title">🎨 स्वरूप</div>
+                <div class="form-group">
+                  <label class="form-label">थीम</label>
+                  <select class="form-select" id="setTheme">
+                    <option value="system" ${s.theme==='system'?'selected':''}>सिस्टम</option>
+                    <option value="light" ${s.theme==='light'?'selected':''}>लाइट</option>
+                    <option value="dark" ${s.theme==='dark'?'selected':''}>डार्क</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary btn-block" data-action="save-settings">जतन करा</button>
+              `);
+            }
+
+            function saveSettings() {
+                const selected = [...document.querySelectorAll('#farmDaySelector .farm-day-btn.selected')].map(b =>
+                    parseInt(b.dataset.day));
+                if (selected.length !== 3) {
+                    showToast('कृपया आठवड्यातील नेमके 3 शेतीचे दिवस निवडा.');
+                    return;
+                }
+                state.settings.farmDays = selected.sort((a, b) => a - b);
+                state.settings.farmCapacityHours = parseFloat(document.getElementById('setFarmCap').value) || 5.5;
+                state.settings.farmTravelToMin = parseInt(document.getElementById('setTravelTo').value) || 0;
+                state.settings.farmTravelFromMin = parseInt(document.getElementById('setTravelFrom').value) || 0;
+                state.settings.officeStart = document.getElementById('setOfficeStart').value || '12:00';
+                state.settings.officeEnd = document.getElementById('setOfficeEnd').value || '21:00';
+                state.settings.quantumDurationMin = parseInt(document.getElementById('setQDur').value) || 30;
+                state.settings.quantumPreferredTime = document.getElementById('setQTime').value || '07:00';
+                state.settings.aiDurationMin = parseInt(document.getElementById('setADur').value) || 30;
+                state.settings.aiPreferredTime = document.getElementById('setATime').value || '07:30';
+                state.settings.theme = document.getElementById('setTheme').value;
+                // Re-schedule any tasks that don't yet have a date so the new
+                // farm days / capacity take effect immediately.
+                state.farmTasks.forEach(t => { if (t.status !== 'पूर्ण' && !t.scheduledDate) scheduleFarmTask(t); });
+                applyTheme();
+                saveData();
+                closeModal();
+                showToast('सेटिंग्ज जतन झाल्या');
+                renderCurrentView();
+            }
+
+            function applyTheme() {
+                const t = state.settings.theme;
+                if (t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                }
+            }
+
+            // ============================================================
+            // DEMO / INIT
+            // ============================================================
+            function loadDemoData() {
+                state.settings.farmDays = [1, 3, 6];
+                state.settings.farmCapacityHours = 5.5;
+                state.settings.firstLaunchDone = true;
+
+                state.crops = [
+                    { id: generateId('crop'), name: 'तांदूळ', type: 'धान्य', season: 'खरीप', sowingPeriod: 'जून-जुलै',
+                        method: 'रोप लागवड', notes: 'डेमो', source: '', verification: 'needed' },
+                    { id: generateId('crop'), name: 'गहू', type: 'धान्य', season: 'रब्बी', sowingPeriod: 'नोव्हेंबर',
+                        method: 'पेरणी', notes: 'डेमो', source: '', verification: 'needed' }
+                ];
+                state.farmSources = [
+                    { id: generateId('src'), name: 'डेमो स्रोत', author: 'वापरकर्ता', book: '', page: '', url: '',
+                        notes: 'डेमो', verification: 'needed' }
+                ];
+                state.farmTasks = [{
+                    id: generateId('ft'),
+                    name: 'पीक पाहणी',
+                    crop: 'तांदूळ',
+                    season: 'खरीप',
+                    activity: 'पीक पाहणी',
+                    priority: 2,
+                    durationMin: 90,
+                    startDate: getTodayISO(),
+                    dueDate: addDays(getTodayISO(), 7),
+                    farmDayRequired: true,
+                    recurrence: 'none',
+                    status: 'प्रलंबित',
+                    source: '',
+                    sourceUrl: '',
+                    verification: 'needed',
+                    notes: 'डेमो',
+                    scheduledDate: null,
+                    scheduledTime: null
+                }, {
+                    id: generateId('ft'),
+                    name: 'जीवामृत तयार करणे',
+                    crop: '',
+                    season: '',
+                    activity: 'जीवामृत',
+                    priority: 1,
+                    durationMin: 120,
+                    startDate: getTodayISO(),
+                    dueDate: addDays(getTodayISO(), 3),
+                    farmDayRequired: true,
+                    recurrence: 'none',
+                    status: 'प्रलंबित',
+                    source: '',
+                    verification: 'needed',
+                    notes: 'डेमो',
+                    scheduledDate: null
+                }];
+                state.quantumCurriculum = [
+                    { id: 'q1', module: 'पायाभूत', topic: 'क्वांटम कंप्युटिंग परिचय', durationMin: 20, order: 1,
+                        completed: false },
+                    { id: 'q2', module: 'पायाभूत', topic: 'क्बिट्स आणि सुपरपोझिशन', durationMin: 20, order: 2,
+                        completed: false },
+                    { id: 'q3', module: 'क्रिप्टोग्राफी', topic: 'क्वांटम की डिस्ट्रिब्युशन', durationMin: 20, order: 3,
+                        completed: false }
+                ];
+                state.aiCurriculum = [
+                    { id: 'ai1', level: 1, module: 'AI Fundamentals', topic: 'AI म्हणजे काय', durationMin: 20,
+                        order: 1, completed: false },
+                    { id: 'ai2', level: 1, module: 'AI Fundamentals', topic: 'मशीन लर्निंग vs डीप लर्निंग',
+                        durationMin: 20, order: 2, completed: false }
+                ];
+                state.farmTasks.forEach(t => scheduleFarmTask(t));
+                saveData();
+            }
+
+            function loadEmptyData() {
+                state.settings.farmDays = [1, 3, 6];
+                state.settings.firstLaunchDone = true;
+                state.quantumCurriculum = [
+                    { id: 'q1', module: 'डीफॉल्ट', topic: 'क्वांटम सायबरसिक्युरिटी परिचय', durationMin: 20, order: 1,
+                        completed: false }
+                ];
+                state.aiCurriculum = [
+                    { id: 'ai1', level: 1, module: 'AI Fundamentals', topic: 'AI म्हणजे काय', durationMin: 20,
+                        order: 1, completed: false }
+                ];
+                saveData();
+            }
+
+            function showFirstLaunch() {
+                openModal(`
+                <div class="modal-header">
+                  <div class="modal-title">🌱 स्वागत आहे!</div>
+                </div>
+                <p style="margin-bottom:16px;">माझे स्मार्ट नियोजन मध्ये आपले स्वागत आहे.<br>
+                शेती • मायक्रोग्रीन्स • कार्यालय • क्वांटम • AI सायबरसिक्युरिटी</p>
+                <p class="text-muted" style="margin-bottom:16px;">
+                  सर्व डेटा आपल्या डिव्हाइसवर स्थानिक राहतो.
+                </p>
+                <button class="btn btn-primary btn-block" data-action="load-demo" style="margin-bottom:8px;">📂 डेमो डेटा वापरा</button>
+                <button class="btn btn-secondary btn-block" data-action="load-empty">🆕 रिकाम्या डेटासह सुरू करा</button>
+              `);
+            }
+
+            // ============================================================
+            // MISC ACTIONS
+            // ============================================================
+            function toggleTaskStatus(id, collection) {
+                const coll = state[collection];
+                const item = coll.find(x => x.id === id);
+                if (!item) return;
+                const old = item.status;
+                pushUndo({ type: 'status', collection, id, oldStatus: old });
+                item.status = item.status === 'पूर्ण' ? 'प्रलंबित' : 'पूर्ण';
+                if (item.status === 'पूर्ण') item.completedDate = getTodayISO();
+                saveData();
+                showUndo('स्थिती बदलली');
+                renderCurrentView();
+            }
+
+            function generateWeeklyPlan() {
+                // Fix: parentheses were missing around the OR before AND, which
+                // caused every "प्रलंबित" task to match regardless of whether it
+                // already had a scheduledDate. Now only truly unscheduled tasks
+                // are (re)scheduled.
+                const pending = state.farmTasks.filter(t =>
+                    (t.status === 'प्रलंबित' || t.status === 'नियोजित') && !t.scheduledDate
+                );
+                pending.forEach(t => scheduleFarmTask(t));
+                saveData();
+            }
+
+            function startLearning(type) {
+                const curr = type === 'quantum' ? state.quantumCurriculum : state.aiCurriculum;
+                const next = curr.find(t => !t.completed);
+                if (!next) {
+                    showToast('सर्व विषय पूर्ण झाले आहेत!');
+                    return;
+                }
+                const duration = type === 'quantum' ? state.settings.quantumDurationMin : state.settings.aiDurationMin;
+                openModal(`
+                <div class="modal-header">
+                  <div class="modal-title">${type === 'quantum' ? '⚛️ Quantum' : '🤖 AI'} अभ्यास</div>
+                  <button class="modal-close" data-action="close-modal">×</button>
+                </div>
+                <div class="card" style="margin-bottom:12px;">
+                  <div><strong>${escapeHtml(next.module || '')}</strong></div>
+                  <div style="font-size:1.1rem;margin:8px 0;">${escapeHtml(next.topic)}</div>
+                  <div class="text-muted">सुचवलेली रचना: 5 मि उजळणी · 20 मि नवीन · 5 मि नोंदी</div>
+                </div>
+                <p class="mb-1">अभ्यास पूर्ण झाल्यावर खालील बटण दाबा. (${duration} मिनिटे)</p>
+                <button class="btn btn-success btn-block" data-action="complete-learning" data-type="${type}" data-id="${next.id}">✅ पूर्ण म्हणून चिन्हांकित करा</button>
+              `);
+            }
+
+            function completeLearning(type, id) {
+                const curr = type === 'quantum' ? state.quantumCurriculum : state.aiCurriculum;
+                const topic = curr.find(t => t.id === id);
+                if (topic) {
+                    topic.completed = true;
+                    topic.completedDate = getTodayISO();
+                }
+                const today = getTodayISO();
+                const last = state.learningProgress.lastStudy[type];
+                if (last === addDays(today, -1) || last === today) {
+                    if (last !== today) state.learningProgress.streaks[type] = (state.learningProgress.streaks[type] ||
+                        0) + 1;
+                } else {
+                    state.learningProgress.streaks[type] = 1;
+                }
+                state.learningProgress.lastStudy[type] = today;
+                saveData();
+                closeModal();
+                showToast('अभ्यास पूर्ण! स्ट्रीक: ' + state.learningProgress.streaks[type]);
+                renderCurrentView();
+            }
+
+            function showCurriculum(type) {
+                const curr = type === 'quantum' ? state.quantumCurriculum : state.aiCurriculum;
+                const title = type === 'quantum' ? '⚛️ Quantum अभ्यासक्रम' : '🤖 AI अभ्यासक्रम';
+                openModal(`
+                <div class="modal-header">
+                  <div class="modal-title">${title}</div>
+                  <button class="modal-close" data-action="close-modal">×</button>
+                </div>
+                <div style="max-height:60vh;overflow-y:auto;">
+                  ${curr.map(t => `
+                    <div class="list-item">
+                      <div>
+                        <span class="${t.completed ? 'badge badge-success' : 'badge badge-muted'}">${t.completed ? '✓' : (t.order || t.level)}</span>
+                        ${t.level ? `L${t.level} · ` : ''}${escapeHtml(t.topic)}
+                      </div>
+                    </div>
+                  `).join('') || '<div class="empty-state">काहीही नाही — CSV आयात करा</div>'}
+                </div>
+              `);
+            }
+
+            function showAnalytics() {
+                const a = getAnalytics();
+                openModal(`
+                <div class="modal-header">
+                  <div class="modal-title">📊 विश्लेषण</div>
+                  <button class="modal-close" data-action="close-modal">×</button>
+                </div>
+                <div class="grid-2">
+                  <div class="stat-card"><div class="stat-value">${a.farm.pct}%</div><div class="stat-label">शेती</div></div>
+                  <div class="stat-card"><div class="stat-value">${a.quantum.pct}%</div><div class="stat-label">Quantum</div></div>
+                  <div class="stat-card"><div class="stat-value">${a.ai.pct}%</div><div class="stat-label">AI</div></div>
+                  <div class="stat-card"><div class="stat-value">${a.mg.total}</div><div class="stat-label">MG बॅच</div></div>
+                </div>
+                <p class="mt-1 text-muted">शेती: ${a.farm.done}/${a.farm.total} पूर्ण, ${a.farm.overdue} उशिरा</p>
+              `);
+            }
+
+            function showWeeklyReview() {
+                const a = getAnalytics();
+                openModal(`
+                <div class="modal-header">
+                  <div class="modal-title">🔍 साप्ताहिक आढावा</div>
+                  <button class="modal-close" data-action="close-modal">×</button>
+                </div>
+                <p>शेती पूर्णता: ${a.farm.pct}%</p>
+                <p>Quantum स्ट्रीक: ${a.quantum.streak}</p>
+                <p>AI स्ट्रीक: ${a.ai.streak}</p>
+                <p class="text-muted">नियोजित / पूर्ण / उशिरा कामे येथे दिसतील.</p>
+              `);
+            }
+
+            function showCrops() {
+                openModal(`
+                <div class="modal-header">
+                  <div class="modal-title">🌾 पीक संग्रह</div>
+                  <button class="modal-close" data-action="close-modal">×</button>
+                </div>
+                ${state.crops.map(c => `<div class="list-item"><div>${escapeHtml(c.name)} ${c.verification==='needed' ? '<span class="verification-needed">स्रोताची पडताळणी आवश्यक</span>' : ''}</div></div>`).join('') || '<div class="empty-state">पिके नाहीत</div>'}
+                <p class="text-muted mt-1">पिके जोडणे/संपादन भविष्यात विस्तारित करता येईल.</p>
+              `);
+            }
+
+            function showSources() {
+                openModal(`
+                <div class="modal-header">
+                  <div class="modal-title">📚 स्रोत संग्रह</div>
+                  <button class="modal-close" data-action="close-modal">×</button>
+                </div>
+                ${state.farmSources.map(s => `<div class="list-item"><div>${escapeHtml(s.name)} ${s.verification==='needed' ? '<span class="verification-needed">स्रोताची पडताळणी आवश्यक</span>' : ''}</div></div>`).join('') || '<div class="empty-state">स्रोत नाहीत</div>'}
+              `);
+            }
+
+            function showAddProject() {
+                openModal(`
+                <div class="modal-header">
+                  <div class="modal-title">🛠️ प्रकल्प जोडा</div>
+                  <button class="modal-close" data-action="close-modal">×</button>
+                </div>
+                <div class="form-group"><label class="form-label">नाव</label><input class="form-input" id="projName"></div>
+                <div class="form-group"><label class="form-label">उद्दिष्ट</label><textarea class="form-textarea" id="projGoal"></textarea></div>
+                <button class="btn btn-primary btn-block" data-action="save-project">जतन करा</button>
+              `);
+            }
+
+            function saveProject() {
+                const nameEl = document.getElementById('projName');
+                const name = nameEl ? nameEl.value.trim() : '';
+                if (!name) { showToast('नाव आवश्यक'); return; }
+                state.projects.push({
+                    id: generateId('proj'),
+                    name,
+                    goal: document.getElementById('projGoal').value,
+                    status: 'सुरू',
+                    startDate: getTodayISO(),
+                    notes: ''
+                });
+                saveData();
+                closeModal();
+                showToast('प्रकल्प जोडला');
+                renderCurrentView();
+            }
+
+            function exportBackup() {
+                const data = {
+                    schemaVersion: SCHEMA_VERSION,
+                    exportDate: new Date().toISOString(),
+                    settings: state.settings,
+                    tasks: state.tasks,
+                    farmTasks: state.farmTasks,
+                    crops: state.crops,
+                    farmSources: state.farmSources,
+                    farmReference: state.farmReference,
+                    microgreenBatches: state.microgreenBatches,
+                    microgreenTasks: state.microgreenTasks,
+                    quantumCurriculum: state.quantumCurriculum,
+                    aiCurriculum: state.aiCurriculum,
+                    learningProgress: state.learningProgress,
+                    projects: state.projects,
+                    notes: state.notes,
+                    history: state.history,
+                    mgBatchCounter: state.mgBatchCounter
+                };
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `mazhe-backup-${getTodayISO()}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('बॅकअप डाउनलोड झाला');
+            }
+
+            function importBackup() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json';
+                input.onchange = e => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = ev => {
+                        try {
+                            const data = JSON.parse(ev.target.result);
+                            if (!data || typeof data !== 'object') throw new Error();
+                            if (!confirm('सर्व डेटा बदलला जाईल. खात्री?')) return;
+                            migrateData(data);
+                            state.settings = Object.assign({}, state.settings, data.settings || {});
+                            state.tasks = data.tasks || [];
+                            state.farmTasks = data.farmTasks || data.farm || [];
+                            state.crops = data.crops || [];
+                            state.farmSources = data.farmSources || data.sources || [];
+                            state.farmReference = data.farmReference || [];
+                            state.microgreenBatches = data.microgreenBatches || data.microgreens || [];
+                            state.microgreenTasks = data.microgreenTasks || [];
+                            state.quantumCurriculum = data.quantumCurriculum || [];
+                            state.aiCurriculum = data.aiCurriculum || [];
+                            state.learningProgress = Object.assign({}, state.learningProgress, data
+                                .learningProgress || data.learning || {});
+                            state.projects = data.projects || [];
+                            state.notes = data.notes || [];
+                            state.history = data.history || [];
+                            state.mgBatchCounter = data.mgBatchCounter || 0;
+                            saveData();
+                            applyTheme();
+                            showToast('बॅकअप पुनर्संचयित');
+                            renderCurrentView();
+                        } catch (err) {
+                            showToast('अवैध बॅकअप फाइल');
+                        }
+                    };
+                    reader.readAsText(file);
+                };
+                input.click();
+            }
+
+            function resetAllData() {
+                if (!confirm('सर्व डेटा कायमचा हटेल. खात्री?')) return;
+                if (!confirm('पुन्हा विचार करा. सर्व डेटा हटवायचा?')) return;
+                localStorage.removeItem(STORAGE_KEY);
+                location.reload();
+            }
+
+            function runSearch(q) {
+                const box = document.getElementById('searchResults');
+                if (!box) return;
+                q = (q || '').toLowerCase().trim();
+                if (q.length < 2) { box.innerHTML = ''; return; }
+                const results = [];
+                state.farmTasks.forEach(t => { if ((t.name || '').toLowerCase().includes(q)) results.push({ type: 'शेती', name: t.name }); });
+                state.microgreenBatches.forEach(b => { if ((b.name || '').toLowerCase().includes(q) || (b.batchId || '').toLowerCase().includes(q)) results.push({ type: 'MG', name: b.name + ' ' + b.batchId }); });
+                state.quantumCurriculum.forEach(t => { if ((t.topic || '').toLowerCase().includes(q)) results.push({ type: 'Quantum', name: t.topic }); });
+                state.aiCurriculum.forEach(t => { if ((t.topic || '').toLowerCase().includes(q)) results.push({ type: 'AI', name: t.topic }); });
+                box.innerHTML = results.slice(0, 20).map(r =>
+                    `<div class="list-item"><div><span class="badge badge-info">${r.type}</span> ${escapeHtml(r.name)}</div></div>`
+                ).join('') || '<div class="empty-state">काही सापडले नाही</div>';
+            }
+
+            function openSearch() {
+                openModal(`
+                <div class="modal-header">
+                  <div class="modal-title">🔍 शोधा</div>
+                  <button class="modal-close" data-action="close-modal">×</button>
+                </div>
+                <input class="form-input" id="searchInput" placeholder="काम, पीक, बॅच, विषय...">
+                <div id="searchResults" style="margin-top:12px;"></div>
+              `);
+            }
+
+            // ============================================================
+            // EVENT HANDLING (DELEGATED) — attached ONCE, never re-bound.
+            // This is the core fix for the old "actions fire multiple times
+            // after switching tabs" bug: instead of re-querying and
+            // re-attaching a listener to every [data-action] element on every
+            // render (which stacked duplicate listeners on elements that were
+            // never removed from the DOM, e.g. during the farm-tab switch),
+            // we listen once on `document` and dispatch based on the closest
+            // [data-action] ancestor of whatever was clicked.
+            // ============================================================
+            function handleAction(actionEl, e) {
+                const action = actionEl.dataset.action;
+                if (!action) return;
+
+                switch (action) {
+                    case 'close-modal':
+                        closeModal();
+                        break;
+
+                    // --- Farm ---
+                    case 'add-farm':
+                        showAddFarmTask();
+                        break;
+                    case 'save-farm-task':
+                        saveFarmTask();
+                        break;
+                    case 'import-csv-farm':
+                        pickFile('.csv,text/csv,text/plain', importFarmCSV);
+                        break;
+                    case 'import-csv-farm-bulk':
+                        pickFiles('.csv,text/csv,text/plain', importFarmBundle);
+                        break;
+                    case 'export-csv-farm':
+                        exportCSV('farmTasks', ['id', 'name', 'activity', 'crop', 'priority', 'durationMin', 'startDate',
+                            'dueDate', 'status', 'scheduledDate', 'notes'
+                        ], 'farm-tasks');
+                        break;
+                    case 'delete-all-farm':
+                        deleteAllItems('farmTasks');
+                        break;
+                    case 'manage-crops':
+                        showCrops();
+                        break;
+                    case 'manage-sources':
+                        showSources();
+                        break;
+                    case 'view-reference': {
+                        const id = actionEl.dataset.id;
+                        viewReference(id);
+                        break;
+                    }
+                    case 'switch-farm-tab': {
+                        currentFarmTab = actionEl.dataset.tab;
+                        if (currentView === 'farm') renderCurrentView();
+                        break;
+                    }
+
+                    // --- Microgreens ---
+                    case 'add-mg':
+                        showAddMGBatch();
+                        break;
+                    case 'save-mg-batch':
+                        saveMGBatch();
+                        break;
+                    case 'import-csv-mg':
+                        pickFile('.csv,text/csv,text/plain', importMGCSV);
+                        break;
+                    case 'export-csv-mg':
+                        exportCSV('microgreenBatches', ['id', 'batchId', 'name', 'tray', 'sowDate', 'expectedHarvest',
+                            'status', 'notes'
+                        ], 'microgreens');
+                        break;
+                    case 'delete-all-mg':
+                        deleteAllItems('microgreenBatches');
+                        break;
+
+                    // --- Learning ---
+                    case 'start-quantum':
+                        startLearning('quantum');
+                        break;
+                    case 'start-ai':
+                        startLearning('ai');
+                        break;
+                    case 'view-quantum-curriculum':
+                        showCurriculum('quantum');
+                        break;
+                    case 'view-ai-curriculum':
+                        showCurriculum('ai');
+                        break;
+                    case 'complete-learning': {
+                        const type = actionEl.dataset.type;
+                        const id = actionEl.dataset.id;
+                        completeLearning(type, id);
+                        break;
+                    }
+                    case 'import-csv-quantum':
+                        pickFile('.csv,text/csv,text/plain', importQuantumCSV);
+                        break;
+                    case 'export-csv-quantum':
+                        exportCSV('quantumCurriculum', ['id', 'module', 'topic', 'durationMin', 'order', 'completed'],
+                            'quantum');
+                        break;
+                    case 'delete-all-quantum':
+                        deleteAllItems('quantumCurriculum');
+                        break;
+                    case 'import-csv-ai':
+                        pickFile('.csv,text/csv,text/plain', importAICSV);
+                        break;
+                    case 'export-csv-ai':
+                        exportCSV('aiCurriculum', ['id', 'level', 'module', 'topic', 'durationMin', 'order',
+                            'completed'
+                        ], 'ai');
+                        break;
+                    case 'delete-all-ai':
+                        deleteAllItems('aiCurriculum');
+                        break;
+                    case 'add-project':
+                        showAddProject();
+                        break;
+                    case 'save-project':
+                        saveProject();
+                        break;
+
+                    // --- Dashboard misc ---
+                    case 'add-task':
+                        showAddFarmTask();
+                        break;
+                    case 'generate-week':
+                        generateWeeklyPlan();
+                        showToast('आठवडा तयार झाला');
+                        renderCurrentView();
+                        break;
+
+                    // --- Calendar ---
+                    case 'view-day': {
+                        const date = actionEl.dataset.date;
+                        openModal(`
+                        <div class="modal-header">
+                          <div class="modal-title">📅 ${formatDateMR(date)}</div>
+                          <button class="modal-close" data-action="close-modal">×</button>
+                        </div>
+                        ${renderDayTimeline(date)}
+                      `);
+                        break;
+                    }
+
+                    // --- More / settings / backup ---
+                    case 'open-settings':
+                        showSettings();
+                        break;
+                    case 'save-settings':
+                        saveSettings();
+                        break;
+                    case 'toggle-farmday': {
+                        actionEl.classList.toggle('selected');
+                        const countEl = document.getElementById('farmDayCount');
+                        if (countEl) {
+                            const n = document.querySelectorAll('#farmDaySelector .farm-day-btn.selected').length;
+                            countEl.textContent = 'सध्या: ' + n + ' निवडले';
+                        }
+                        break;
+                    }
+                    case 'export-backup':
+                        exportBackup();
+                        break;
+                    case 'import-backup':
+                        importBackup();
+                        break;
+                    case 'reset-data':
+                        resetAllData();
+                        break;
+                    case 'load-demo':
+                        loadDemoData();
+                        closeModal();
+                        showToast('डेमो डेटा लोड झाला');
+                        renderCurrentView();
+                        break;
+                    case 'load-empty':
+                        loadEmptyData();
+                        closeModal();
+                        showToast('रिकाम्या डेटासह सुरू');
+                        renderCurrentView();
+                        break;
+                    case 'open-analytics':
+                        showAnalytics();
+                        break;
+                    case 'open-weekly-review':
+                        showWeeklyReview();
+                        break;
+
+                    // --- Generic task item actions ---
+                    case 'toggle-status': {
+                        const item = actionEl.closest('.task-item');
+                        if (!item) break;
+                        toggleTaskStatus(item.dataset.id, item.dataset.collection);
+                        break;
+                    }
+                    case 'delete-item': {
+                        const id = actionEl.dataset.id;
+                        const collection = actionEl.dataset.collection;
+                        if (confirm('हा आयटम हटवायचा?')) deleteItem(id, collection);
+                        break;
+                    }
+
+                    default:
+                        console.warn('Unknown action:', action);
+                }
+            }
+
+            function initApp() {
+                // Single delegated click listener for the whole app (main view +
+                // modal). Attached exactly once — never re-attached on render.
+                document.addEventListener('click', function(e) {
+                    const actionEl = e.target.closest('[data-action]');
+                    if (!actionEl) return;
+                    e.preventDefault();
+                    handleAction(actionEl, e);
+                });
+
+                // Single delegated input listener, used for the search box
+                // (recreated fresh inside the modal each time it opens).
+                document.addEventListener('input', function(e) {
+                    if (e.target && e.target.id === 'searchInput') runSearch(e.target.value);
+                });
+
+                document.querySelectorAll('.nav-item').forEach(btn => {
+                    btn.addEventListener('click', () => switchView(btn.dataset.view));
+                });
+                document.getElementById('btnTheme').addEventListener('click', () => {
+                    const cur = state.settings.theme;
+                    state.settings.theme = cur === 'dark' ? 'light' : cur === 'light' ? 'system' : 'dark';
+                    applyTheme();
+                    saveData();
+                });
+                document.getElementById('btnSearch').addEventListener('click', openSearch);
+                document.getElementById('btnUndo').addEventListener('click', performUndo);
+                document.getElementById('modalOverlay').addEventListener('click', e => {
+                    if (e.target === document.getElementById('modalOverlay')) closeModal();
+                });
+
+                const loaded = loadData();
+                applyTheme();
+
+                if (!loaded || !state.settings.firstLaunchDone) {
+                    showFirstLaunch();
+                } else {
+                    renderCurrentView();
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
